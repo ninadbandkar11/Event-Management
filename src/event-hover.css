@@ -190,3 +190,52 @@ body:has(.agency-home) .header .header-cta:hover {
 .form-note { color: var(--forge-muted); font-size: 12px; line-height: 1.6; }
 @media(max-width:900px) { .event-showcase-carousel .circular-carousel { height: 430px; } }
 @media(max-width:650px) { .event-showcase-carousel .circular-carousel { height: 380px; } }
+
+/* Restore the original lime/ivory identity where legacy rust accents remained. */
+.header .wordmark .brand-icon,
+.footer .wordmark .brand-icon {
+  background: var(--forge-lime);
+}
+body:has(.agency-home) header.header .wordmark .brand-icon,
+body:has(.agency-home) footer.footer .wordmark .brand-icon {
+  background: var(--forge-lime);
+}
+.header .wordmark .brand-icon svg,
+.footer .wordmark .brand-icon svg {
+  color: var(--forge-black) !important;
+}
+.header .wordmark .wordmark-dot,
+.footer .wordmark .wordmark-dot {
+  color: var(--forge-lime);
+}
+.agency-home .agency-work-heading h2 em,
+.agency-home .event-showcase-copy h2 em,
+.page-shell.organizer-page .page-heading h1 em {
+  color: var(--forge-lime);
+}
+
+/* Give the directions section the site's lime and black palette. */
+.agency-home .agency-work {
+  background: var(--forge-lime);
+  color: var(--forge-black);
+}
+.agency-home .agency-work-heading h2,
+.agency-home .agency-work-heading h2 em {
+  color: var(--forge-black);
+}
+.agency-home .agency-work .agency-eyebrow.dark {
+  color: var(--forge-black);
+}
+.agency-home .agency-work .agency-eyebrow i {
+  background: var(--forge-black);
+}
+.agency-home .agency-work-heading > p {
+  color: #24271f;
+}
+
+/* Keep the translucent agency navbar pinned above the page while scrolling. */
+body:has(.agency-home) header.header.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+}
