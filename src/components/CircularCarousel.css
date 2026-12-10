@@ -1,0 +1,100 @@
+.circular-carousel {
+  --cc-fade: #0e0f0d;
+  --cc-radius: 0px;
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  color: #f4f1e8;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+  contain: layout paint;
+}
+.circular-carousel[data-dragging] { cursor: grabbing; }
+.circular-carousel:focus-visible { outline: 1px solid #d4ff3f; outline-offset: 4px; }
+.circular-carousel__view { position: absolute; inset: 0 0 76px; overflow: visible; perspective: 2500px; }
+.circular-carousel__stage,
+.circular-carousel__camera,
+.circular-carousel__ring,
+.circular-carousel__card,
+.circular-carousel__tile { transform-style: preserve-3d; }
+.circular-carousel__stage { position: absolute; inset: 0; transform-origin: center center; }
+.circular-carousel__camera,
+.circular-carousel__ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.circular-carousel__card {
+  position: absolute;
+  left: calc(var(--cc-width) / -2);
+  top: calc(var(--cc-height) / -2);
+  width: var(--cc-width);
+  height: var(--cc-height);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.circular-carousel__tile { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.circular-carousel__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #171915;
+  border: 1px solid #f4f1e828;
+  box-shadow: 0 24px 55px #0007;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.circular-carousel__frame::after { content: ""; position: absolute; inset: 0; background: var(--cc-fade); opacity: var(--cc-depth, 0); pointer-events: none; }
+.circular-carousel__photo {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: cover;
+  filter: saturate(.82) brightness(.92);
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.circular-carousel__photo--leaving { animation: circular-carousel-leave .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes circular-carousel-leave { to { opacity: 0; filter: blur(9px) brightness(.65); transform: scale(1.055); } }
+.circular-carousel__shade { position: absolute; inset: 0; background: linear-gradient(0deg,#0e0f0d66,transparent 48%),linear-gradient(90deg,#0e0f0d1f,transparent 70%); pointer-events: none; }
+.circular-carousel__inner { position: absolute; inset: 0; background: #0e0f0d; opacity: var(--cc-inner, .3); pointer-events: none; }
+.circular-carousel__caption {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 0;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid #f4f1e82b;
+  color: #f4f1e8;
+}
+.circular-carousel__title { min-width: 0; display: grid; gap: 4px; font: 400 12px var(--forge-body, Inter, sans-serif); animation: circular-caption-in .35s ease both; }
+.circular-carousel__subtitle { overflow: hidden; color: #a7a59a; font: 8px var(--forge-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
+.circular-carousel__count { display: flex; align-items: center; gap: 9px; color: #a7a59a; font: 9px var(--forge-mono, monospace); white-space: nowrap; }
+.circular-carousel__digits { display: flex; color: #d4ff3f; }
+.circular-carousel__digit { height: 1em; overflow: hidden; }
+.circular-carousel__reel { display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.circular-carousel__reel > span { height: 1em; line-height: 1em; }
+.circular-carousel__slash { color: #74766c; }
+.circular-carousel__live { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@keyframes circular-caption-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media(max-width:900px) {
+  .circular-carousel { height: 430px; }
+  .circular-carousel__view { inset: 0 0 70px; }
+}
+@media(max-width:650px) {
+  .circular-carousel { height: 370px; }
+  .circular-carousel__view { inset: 0 0 65px; }
+  .circular-carousel__caption { min-height: 56px; }
+  .circular-carousel__title { font-size: 10px; }
+  .circular-carousel__count { font-size: 8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .circular-carousel__photo--leaving,.circular-carousel__title { animation-duration: .01ms; }
+  .circular-carousel__reel { transition-duration: .01ms; }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24271f"/><stop offset="1" stop-color="#0e0f0d"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#d4ff3f" stop-opacity=".2"/><stop offset="1" stop-color="#d4ff3f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v760H0z"/><path fill="url(#glow)" d="M0 0h1200v760H0z"/>
+  <circle cx="600" cy="380" r="185" stroke="#d4ff3f" stroke-opacity=".28"/>
+  <circle cx="600" cy="380" r="230" stroke="#d4ff3f" stroke-opacity=".12"/>
+  <path d="M600 265v230m-115-115h230" stroke="#d4ff3f" stroke-opacity=".7" stroke-width="2"/>
+  <text x="600" y="565" fill="#f4f1e8" fill-opacity=".72" font-family="monospace" font-size="20" letter-spacing="8" text-anchor="middle">EVENTORA · GATHER HERE</text>
+</svg>

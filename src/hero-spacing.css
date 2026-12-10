@@ -1,0 +1,6 @@
+.agency-hero-copy{text-align:left;align-items:flex-start}
+.agency-hero h1{font-size:clamp(66px,7.4vw,98px);line-height:1.08;letter-spacing:.005em}
+.agency-hero-copy>p{font-size:12px;line-height:1.75}
+.agency-hero h1 em{display:inline-block;margin-top:.035em}
+@media(max-width:900px){.agency-hero h1{font-size:clamp(60px,7.8vw,82px);line-height:1.08}}
+@media(max-width:680px){.agency-hero h1{font-size:clamp(46px,10.5vw,66px);line-height:1.1;letter-spacing:.005em}.agency-hero-copy>p{font-size:11px}}
