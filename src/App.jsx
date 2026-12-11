@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3, Heart, MapPin, Menu, Search, Sparkles, X } from 'lucide-react';
 import { api, responseRows } from './lib/api.js';
@@ -100,5 +100,5 @@ class AppErrorBoundary extends Component {
   }
 }
 export default function App() {
-  return <><Header/><AppErrorBoundary><AnimatePresence mode="wait"><Suspense fallback={<main className="route-loading" role="status">Preparing your next gathering…</main>}><Routes><Route path="/" element={<AgencyHome/>}/><Route path="/explore" element={<Explore/>}/><Route path="/events/:id" element={<EventDetail/>}/><Route path="/about" element={<About/>}/><Route path="/organizer" element={<Organizer/>}/><Route path="/login" element={<Account/>}/><Route path="/register" element={<Account register/>}/><Route path="/studio" element={<Dashboard/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></AnimatePresence></AppErrorBoundary><Footer/></>;
+  return <><Header/><AppErrorBoundary><AnimatePresence mode="wait"><Suspense fallback={<main className="route-loading" role="status">Preparing your next gathering…</main>}><Routes><Route path="/" element={<AgencyHome/>}/><Route path="/Event-Management" element={<Navigate to="/" replace/>}/><Route path="/explore" element={<Explore/>}/><Route path="/events/:id" element={<EventDetail/>}/><Route path="/about" element={<About/>}/><Route path="/organizer" element={<Organizer/>}/><Route path="/login" element={<Account/>}/><Route path="/register" element={<Account register/>}/><Route path="/studio" element={<Dashboard/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></AnimatePresence></AppErrorBoundary><Footer/></>;
 }

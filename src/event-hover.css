@@ -239,3 +239,111 @@ body:has(.agency-home) header.header.header {
   inset: 0 0 auto;
   z-index: 1000;
 }
+
+.header .header-actions .header-cta svg {
+  color: var(--forge-black) !important;
+}
+
+/* Keep the quote CTA in the Eventora lime and black palette. */
+body:has(.agency-home) header.header .header-actions .header-cta {
+  background: var(--forge-lime);
+  border-color: var(--forge-lime);
+  color: var(--forge-black);
+}
+body:has(.agency-home) header.header .header-actions .header-cta:hover {
+  background: var(--forge-ivory);
+  border-color: var(--forge-ivory);
+  color: var(--forge-black);
+}
+
+/* Make each repeated marquee set fill at least one viewport before looping. */
+.forge-marquee-track {
+  width: max-content;
+}
+.forge-marquee-group {
+  box-sizing: border-box;
+  flex: 0 0 max-content;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+
+/* Match the lime hover highlight used by the event service rows. */
+.capability-list article {
+  transition: background-color .25s ease, padding .25s ease, color .25s ease;
+}
+.capability-list article:hover {
+  padding-inline: 16px;
+  background: var(--forge-lime);
+  color: var(--forge-black);
+}
+.capability-list article:hover > span,
+.capability-list article:hover h3,
+.capability-list article:hover p,
+.capability-list article:hover svg {
+  color: var(--forge-black);
+}
+
+/* Keep the carousel on the site's dark surface and give its active images room. */
+.agency-home .agency-event-showcase {
+  background: var(--forge-black);
+  min-height: 100svh;
+  align-items: stretch;
+  padding-block: clamp(50px, 7vh, 76px);
+}
+.agency-home .event-showcase-copy { align-self: center; }
+.agency-home .event-showcase-carousel {
+  min-width: 0;
+  min-height: clamp(520px, 78svh, 780px);
+  display: flex;
+}
+.agency-home .event-morph-slider {
+  min-height: inherit;
+}
+.agency-home .platform-copy h2 {
+  line-height: 1;
+}
+.agency-home .platform-copy h2 em {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: .88em;
+  font-style: italic !important;
+  font-weight: 400;
+  line-height: inherit;
+  letter-spacing: -.02em;
+}
+.agency-home .work-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  transition: grid-template-columns .45s cubic-bezier(.2, .7, .2, 1);
+}
+@media (min-width: 651px) {
+  .agency-home .work-grid:has(> .work-card:first-child:hover),
+  .agency-home .work-grid:has(> .work-card:first-child:focus-visible) {
+    grid-template-columns: 1.18fr .82fr;
+  }
+  .agency-home .work-grid:has(> .work-card:last-child:hover),
+  .agency-home .work-grid:has(> .work-card:last-child:focus-visible) {
+    grid-template-columns: .82fr 1.18fr;
+  }
+}
+@media (max-width: 650px) {
+  .agency-home .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .agency-home .agency-event-showcase {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 62px 46px;
+  }
+  .agency-home .event-showcase-carousel {
+    min-height: clamp(440px, 62svh, 620px);
+  }
+}
+@media (max-width: 650px) {
+  .agency-home .agency-event-showcase {
+    padding-block: 48px 34px;
+  }
+  .agency-home .event-showcase-carousel {
+    min-height: clamp(380px, 58svh, 500px);
+  }
+}

@@ -5,7 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import '../agency.css';
 import FluxLines from './FluxLines.jsx';
 import FluxBackdrop from './FluxBackdrop.jsx';
-import CircularCarousel from './CircularCarousel.jsx';
+import MorphSlider from './MorphSlider.jsx';
 import { api } from '../lib/api.js';
 import { formatDate } from '../data/events.js';
 
@@ -45,6 +45,12 @@ export default function AgencyHome() {
     subtitle: `${formatDate(event.date)} · ${event.category} · ${event.venue}${event.city ? `, ${event.city}` : ''}`,
     id: event.id,
   }));
+  const morphEvents = carouselEvents.map((event) => ({
+    image: event.src,
+    caption: event.title,
+    subtitle: event.subtitle,
+    id: event.id,
+  }));
   return <main className="agency-home">
     <section className="agency-hero" style={{ '--hero-image': "url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=2400&q=90')" }}>
       <div className="agency-hero-shade"/><div className="agency-hero-grid"/>
@@ -64,7 +70,7 @@ export default function AgencyHome() {
 
     <section className="agency-services agency-flux-surface" id="services"><FluxBackdrop/><div className="agency-section-heading"><div><span className="agency-eyebrow dark"><i/> WHAT WE DO</span><h2>Good plans.<br/><em>Beautifully brought to life.</em></h2></div><p>From intimate celebrations to ambitious business gatherings, we take care of the moving parts so you can be part of the moment.</p></div><div className="agency-services-list">{services.map((service,index) => <motion.div className="forge-row-reveal" key={service.no} initial={{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.4}} transition={{duration:.45,delay:index*.055}}><Link to={`/organizer?service=${encodeURIComponent(service.name)}`} className="agency-service-row" key={service.no}><span className="service-row-number">{service.no}</span><span className="service-row-copy"><b>{service.name}</b><small>{service.detail}</small></span><ArrowUpRight size={17}/></Link></motion.div>)}</div><div className="agency-services-foot"><span>HAVE A DIFFERENT IDEA? WE’D LOVE TO HEAR IT.</span><Link to="/organizer">Tell us what you’re planning <ArrowRight size={15}/></Link></div></section>
 
-    <section className="agency-event-showcase agency-flux-surface" id="events"><FluxBackdrop/><div className="event-showcase-copy"><span className="agency-eyebrow light"><i/> SIX EVENTS TO GET TOGETHER</span><h2>Good things<br/>are <em>on the calendar.</em></h2><p>From candlelit celebrations to ideas worth sharing, find an event that brings your people into the same room.</p><Link to="/explore" className="showcase-link">Explore all events <ArrowUpRight size={15}/></Link><span className="drag-hint"><i/> DRAG OR USE ARROW KEYS TO BROWSE</span></div>{eventItems.length ? <div className="event-showcase-carousel"><CircularCarousel aria-label="Upcoming event carousel" items={carouselEvents} preset="cylinder" intro="rise" cardWidth={440} aspectRatio={1.55} gap={28} curve={0.35} tilt={-5} perspective={2500} autoplay="step" interval={4.5} direction="left" draggable snap pauseOnHover focusOnClick parallax={0.24} stretch={0.28} depthFade={0.48} fadeColor="#0e0f0d" innerShade={0.7} cornerRadius={0} captions onItemClick={(item)=>navigate(`/events/${item.id}`)} className="event-circular-carousel" /></div> : <div className="event-showcase-empty" role="status">{eventError || (eventsLoading ? 'Loading gatherings…' : 'New gatherings are on the way. Check back soon.')}</div>}</section>
+    <section className="agency-event-showcase agency-flux-surface" id="events"><FluxBackdrop/><div className="event-showcase-copy"><span className="agency-eyebrow light"><i/> SIX EVENTS TO GET TOGETHER</span><h2>Good things<br/>are <em>on the calendar.</em></h2><p>From candlelit celebrations to ideas worth sharing, find an event that brings your people into the same room.</p><Link to="/explore" className="showcase-link">Explore all events <ArrowUpRight size={15}/></Link><span className="drag-hint"><i/> DRAG OR USE ARROW KEYS TO BROWSE</span></div>{eventItems.length ? <div className="event-showcase-carousel"><MorphSlider aria-label="Upcoming event morph carousel" items={morphEvents} transition="ripple" duration={1.15} intensity={.72} scale={2.4} aberration={.18} drift={.32} autoplay autoplayDelay={4.5} pauseOnHover={false} loop radius={0} overlayColor="#0e0f0d" showCaptions showControls showIndicators onItemClick={(item)=>navigate(`/events/${item.id}`)} className="event-morph-slider" /></div> : <div className="event-showcase-empty" role="status">{eventError || (eventsLoading ? 'Loading gatherings…' : 'New gatherings are on the way. Check back soon.')}</div>}</section>
 
     <section className="agency-work"><div className="agency-work-heading"><div><span className="agency-eyebrow dark"><i/> A FEW DIRECTIONS</span><h2>Made for the<br/><em>moment that matters.</em></h2></div><p>Every event has its own energy. Start with the kind of gathering you have in mind and we’ll shape the details around it.</p></div><div className="work-grid"><Link to="/organizer?service=Wedding%20management" className="work-card work-card-large"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=85" alt="A warm, candlelit celebration setting" loading="lazy"/><span className="work-shade"/><span className="work-index">01 / CELEBRATIONS</span><span className="work-caption"><b>A day that feels like yours.</b><small>Weddings · Milestones · Gatherings</small></span><span className="work-arrow"><ArrowUpRight size={18}/></span></Link><Link to="/organizer?service=Corporate%20events" className="work-card"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1100&q=85" alt="Guests connecting at a business event" loading="lazy"/><span className="work-shade"/><span className="work-index">02 / BUSINESS</span><span className="work-caption"><b>Bring good ideas into the room.</b><small>Conferences · Launches · MICE</small></span><span className="work-arrow"><ArrowUpRight size={18}/></span></Link></div></section>
 
